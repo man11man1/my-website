@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ba Ali Jewellery | أسعار الذهب وحاسبة الزكاة</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://data-asg.goldprice.org">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .font-serif-en {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Luxurious Gold Gradient */
+        .gold-gradient-text {
+            background: linear-gradient(to bottom, #cfc09f 0%, #ffecb3 20%, #bf953f 40%, #b38728 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-bg-gradient {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+        }
+        
+        /* Marquee Animation */
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Shimmer Effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shimmer-anim 3s infinite;
+        }
+        @keyframes shimmer-anim {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #b38728;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #b38728;
+        }
+
+        /* Modal Transitions */
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-[#b38728] selection:text-white">
+
+    <div class="bg-slate-900 text-slate-300 py-2 text-xs border-b border-slate-800 tracking-wide">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1.5 text-[#d4af37] font-bold">
+                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                    <span id="hijri-date">...</span>
+                </div>
+                <div class="w-px h-3 bg-slate-700 hidden md:block"></div>
+                <div class="hidden md:flex items-center gap-1.5">
+                    <i data-lucide="clock" class="w-3 h-3"></i>
+                    <span id="live-clock" class="font-mono text-white font-bold tracking-widest">--:--:--</span>
+                    <span class="text-[10px] text-slate-500">KSA</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <span class="text-slate-400 font-bold" id="currency-label-usd">USD</span>
+                <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                    <input type="checkbox" name="toggle" id="currency-toggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 left-0"/>
+                    <label for="currency-toggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-700 cursor-pointer"></label>
+                </div>
+                <span class="text-white font-bold" id="currency-label-sar">SAR</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bg-white sticky top-0 z-40 shadow-md border-b border-yellow-500/20 backdrop-blur-md bg-white/95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-28">
+                
+                <div class="flex-shrink-0 flex items-center gap-5 cursor-pointer group" onclick="window.location.reload()">
+                    <div class="h-24 w-24 relative transition-transform duration-500 group-hover:scale-105">
+                        <img src="https://i.ibb.co/n8K6MGnS/Chat-GPT-Image-Oct-6-2025-11-14-43-PM.png" alt="Ba Ali Jewellery" class="h-full w-full object-contain">
+                    </div>
+                    <div class="hidden md:block border-r-2 border-slate-200 pr-5">
+                        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">مجوهرات باعلي</h1>
+                        <p class="text-sm text-[#b38728] font-serif-en tracking-[0.25em] font-bold mt-1">BA ALI JEWELLERY</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+                    <a href="#" class="text-slate-600 hover:text-[#b38728] px-3 py-2 rounded-md font-bold transition duration-300">الرئيسية</a>
+                    <a href="#" class="text-[#b38728] bg-amber-50 border border-amber-100 px-4 py-2 rounded-md font-bold shadow-sm ring-1 ring-amber-200">أسعار الذهب</a>
+                    <button onclick="openCalculator()" class="bg-slate-900 text-white px-6 py-3 rounded-none hover:bg-[#b38728] transition duration-300 shadow-lg font-bold flex items-center gap-2 shimmer">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        حاسبة متقدمة
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-800 p-2 hover:bg-slate-100 rounded-lg transition">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full z-30 shadow-xl transition-all duration-300">
+            <div class="p-4 space-y-2">
+                <a href="#" class="block px-4 py-3 text-slate-700 hover:bg-amber-50 rounded font-bold">الرئيسية</a>
+                <button onclick="openCalculator()" class="w-full text-right block px-4 py-3 text-slate-700 hover:bg-amber-50 rounded font-bold">
+                    <i data-lucide="calculator" class="w-4 h-4 inline ml-2"></i>
+                    حاسبة الذهب
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full relative z-10">
+        
+        <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4 border-b border-slate-200 pb-6">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    <span class="text-green-700 font-bold text-sm tracking-wider uppercase">السوق العالمي مباشر (Live)</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 leading-tight">شاشة أسعار الذهب</h2>
+                <p class="text-slate-500 mt-2 text-lg">الأسعار يتم سحبها من البورصة العالمية لحظياً.</p>
+            </div>
+            <div class="text-left bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                <p class="text-xs text-slate-400 mb-1 font-bold uppercase">حالة الاتصال</p>
+                <div class="font-mono text-sm font-bold text-[#b38728]" id="connection-status">جاري الاتصال...</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                
+                <div class="bg-white rounded-3xl p-8 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] border border-slate-100 relative overflow-hidden group hover:shadow-[0_25px_70px_-15px_rgba(212,175,55,0.15)] transition-shadow duration-500">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#bf953f] via-[#fcf6ba] to-[#b38728]"></div>
+                    
+                    <div class="flex flex-wrap justify-between items-center mb-8 relative z-10">
+                        <div>
+                            <p class="text-slate-400 font-bold text-sm uppercase tracking-wider mb-2">سعر الأونصة العالمية (XAU)</p>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl text-slate-300 font-serif-en currency-symbol">$</span>
+                                <h3 id="ounce-price" class="text-6xl md:text-7xl font-black text-slate-800 font-serif-en tracking-tighter">--,--</h3>
+                            </div>
+                        </div>
+                        <div class="text-left mt-4 md:mt-0 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div id="trend-box" class="flex items-center justify-end gap-2 text-slate-500 mb-1">
+                                <i id="trend-icon" data-lucide="activity" class="w-6 h-6"></i>
+                                <span id="change-percent" class="text-2xl font-bold font-serif-en">LIVE</span>
+                            </div>
+                            <p class="text-slate-400 font-medium text-xs text-right">تحديث تلقائي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="h-[350px] w-full bg-slate-50/50 rounded-2xl p-4 border border-slate-100">
+                        <canvas id="goldChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-green-50 rounded-full">
+                            <i data-lucide="message-circle" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">هل ترغب بالشراء بالسعر الحالي؟</h4>
+                            <p class="text-xs text-slate-500">تواصل معنا عبر واتساب لحجز السعر</p>
+                        </div>
+                    </div>
+                    <button onclick="bookWA()" class="bg-green-600 text-white px-6 py-3 rounded-xl hover:bg-green-700 transition font-bold flex items-center gap-2 shadow-lg hover:shadow-green-200">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        تواصل عبر واتساب
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden h-full flex flex-col relative">
+                    <div class="h-32 bg-slate-900 relative p-6 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                        <div class="text-center relative z-10">
+                            <h3 class="text-2xl font-bold text-white mb-1">أسعار الجرام</h3>
+                            <div class="h-1 w-16 bg-[#d4af37] mx-auto rounded-full mt-2"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex-grow flex flex-col gap-4 -mt-8">
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md border-r-4 border-yellow-500 flex justify-between items-center group hover:bg-yellow-50 transition cursor-default">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-black text-xl text-slate-800">عيار 24</span>
+                                    <span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full font-bold">سبائك</span>
+                                </div>
+                                <span class="text-xs text-slate-400 font-medium">نقاء 99.9%</span>
+                            </div>
+                            <div class="text-right">
+                                <div id="price-24k" class="font-bold text-2xl text-slate-900 font-serif-en">...</div>
+                                <span class="text-xs text-green-600 font-bold">للجرام</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center group hover:bg-yellow-50 transition">
+                            <div>
+                                <span class="font-black text-xl text-slate-800 block">عيار 22</span>
+                                <span class="text-xs text-slate-400 font-medium">نقاء 91.6%</span>
+                            </div>
+                            <div class="text-right">
+                                <div id="price-22k" class="font-bold text-2xl text-slate-700 font-serif-en">...</div>
+                                <span class="text-xs text-slate-400">للجرام</span>
+                            </div>
+                        </div>
+
+                        <div class="gold-bg-gradient p-5 rounded-xl shadow-lg transform scale-105 border border-yellow-400 relative z-10">
+                            <div class="absolute top-2 left-2 text-[10px] bg-white/20 text-white px-2 py-0.5 rounded-full font-bold backdrop-blur-sm">الأكثر طلباً</div>
+                            <div class="flex justify-between items-center text-white mt-1">
+                                <div>
+                                    <span class="font-black text-3xl block text-shadow-sm font-serif-en">21K</span>
+                                    <span class="text-xs text-yellow-100 font-bold">عيار 21 (زينة)</span>
+                                </div>
+                                <div class="text-right">
+                                    <div id="price-21k" class="font-black text-3xl font-serif-en">...</div>
+                                    <span class="text-xs text-yellow-100 opacity-90 font-bold">للجرام</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex justify-between items-center group hover:bg-yellow-50 transition">
+                            <div>
+                                <span class="font-black text-xl text-slate-800 block">عيار 18</span>
+                                <span class="text-xs text-slate-400 font-medium">نقاء 75.0%</span>
+                            </div>
+                            <div class="text-right">
+                                <div id="price-18k" class="font-bold text-2xl text-slate-700 font-serif-en">...</div>
+                                <span class="text-xs text-slate-400">للجرام</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 mt-auto border-t border-slate-100">
+                        <button onclick="openCalculator()" class="w-full py-4 rounded-xl bg-slate-900 text-white font-bold hover:bg-[#b38728] transition duration-300 flex justify-center items-center gap-2 shadow-lg group">
+                            <i data-lucide="calculator" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                            احسب تكلفة القطعة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 overflow-hidden bg-slate-900 text-slate-400 py-3 rounded-lg flex items-center relative border-y-4 border-[#b38728]">
+            <div class="whitespace-nowrap animate-marquee flex gap-16 px-4 font-bold text-sm tracking-widest">
+                <span class="flex items-center gap-2 text-white"><i class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></i> الأسعار عالمية وتتغير لحظياً</span>
+                <span class="flex items-center gap-2"><i class="w-2 h-2 rounded-full bg-green-500"></i> المصنعية تضاف عند الشراء</span>
+                <span class="flex items-center gap-2 text-[#b38728]">BA ALI JEWELLERY SINCE 1990</span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#111] text-gray-400 border-t border-gray-800 mt-12 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs">
+            <p>&copy; 2025 Ba Ali Jewellery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="calculator-modal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+        <div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
+            <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i data-lucide="calculator" class="w-5 h-5 text-[#d4af37]"></i>
+                    حاسبة الذهب (شاملة المصنعية)
+                </h3>
+                <button onclick="closeCalculator()" class="text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <div class="grid grid-cols-12 gap-2 mb-2 text-xs font-bold text-slate-500 px-1">
+                    <div class="col-span-3">العيار</div>
+                    <div class="col-span-4">الوزن (جرام)</div>
+                    <div class="col-span-4">المصنعية (للجرام)</div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="grid grid-cols-12 gap-2 items-center">
+                        <div class="col-span-3 font-bold text-slate-700 bg-slate-100 py-2 rounded text-center">24K</div>
+                        <input type="number" id="w-24" placeholder="0" class="col-span-4 bg-slate-50 border border-slate-200 rounded px-3 py-2 text-center" oninput="calculateTotal()">
+                        <input type="number" id="m-24" placeholder="0" class="col-span-4 bg-slate-50 border border-slate-200 rounded px-3 py-2 text-center" oninput="calculateTotal()">
+                        <div class="col-span-1 text-center text-slate-300 text-xs calc-currency-sym">$</div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2 items-center">
+                        <div class="col-span-3 font-bold text-[#b38728] bg-yellow-50 py-2 rounded text-center border border-yellow-200">21K</div>
+                        <input type="number" id="w-21" placeholder="0" class="col-span-4 bg-yellow-50/50 border border-yellow-200 rounded px-3 py-2 text-center focus:ring-yellow-400" oninput="calculateTotal()">
+                        <input type="number" id="m-21" placeholder="0" class="col-span-4 bg-yellow-50/50 border border-yellow-200 rounded px-3 py-2 text-center focus:ring-yellow-400" oninput="calculateTotal()">
+                        <div class="col-span-1 text-center text-slate-300 text-xs calc-currency-sym">$</div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2 items-center">
+                        <div class="col-span-3 font-bold text-slate-700 bg-slate-100 py-2 rounded text-center">18K</div>
+                        <input type="number" id="w-18" placeholder="0" class="col-span-4 bg-slate-50 border border-slate-200 rounded px-3 py-2 text-center" oninput="calculateTotal()">
+                        <input type="number" id="m-18" placeholder="0" class="col-span-4 bg-slate-50 border border-slate-200 rounded px-3 py-2 text-center" oninput="calculateTotal()">
+                        <div class="col-span-1 text-center text-slate-300 text-xs calc-currency-sym">$</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-slate-900 rounded-xl p-5 flex justify-between items-center">
+                    <div>
+                        <p class="text-slate-400 text-sm">الإجمالي التقديري</p>
+                        <p class="text-slate-500 text-[10px]">*شامل سعر الذهب + المصنعية</p>
+                    </div>
+                    <div class="text-right">
+                        <h2 id="calc-total" class="text-3xl font-bold text-[#d4af37] font-serif-en">$0.00</h2>
+                        <span id="calc-currency-display" class="text-slate-400 text-xs">USD</span>
+                    </div>
+                </div>
+                
+                <div class="mt-4 flex gap-3">
+                    <button onclick="resetCalculator()" class="flex-1 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition font-bold">مسح</button>
+                    <button onclick="closeCalculator()" class="flex-1 py-2 bg-[#d4af37] text-white rounded-lg hover:bg-[#967022] transition font-bold">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. التشفير (Secure Links)
+        const _0x1a = "aHR0cHM6Ly9kYXRhLWFzZy5nb2xkcHJpY2Uub3JnL2RiWFJhdGVzL1VTRA=="; 
+        const _0x1b = "aHR0cHM6Ly9hcGkuZnJhbmtmdXJ0ZXIuYXBwL2xhdGVzdD9mcm9tPVhBVSZ0bz1VU0Q="; 
+        const _d = (s) => atob(s);
+
+        let currentOuncePrice = 0;
+        let isSAR = false;
+        const EXCHANGE_RATE = 3.75;
+        let chartInstance = null;
+
+        const els = {
+            ounce: document.getElementById('ounce-price'),
+            p24: document.getElementById('price-24k'),
+            p22: document.getElementById('price-22k'),
+            p21: document.getElementById('price-21k'),
+            p18: document.getElementById('price-18k'),
+            symbols: document.querySelectorAll('.currency-symbol'),
+            toggle: document.getElementById('currency-toggle'),
+            status: document.getElementById('connection-status'),
+            clock: document.getElementById('live-clock'),
+            hijri: document.getElementById('hijri-date')
+        };
+
+        // --- ميزة الساعة والتاريخ ---
+        function updateTime() {
+            const now = new Date();
+            els.clock.innerText = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            els.hijri.innerText = new Intl.DateTimeFormat('ar-SA', { calendar: 'islamic-umalqura', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // --- جلب السعر الذكي ---
+        async function fetchLivePrice() {
+            try {
+                const response = await fetch(_d(_0x1a), {
+                    method: 'GET', headers: { 'Accept': 'application/json' }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.items && data.items.length > 0) {
+                        const price = data.items[0].xauPrice;
+                        updatePrice(price);
+                        updateStatus("متصل (GoldPrice)", "text-green-600");
+                        return;
+                    }
+                }
+                throw new Error("Primary failed");
+            } catch (err) {
+                try {
+                    const resBackup = await fetch(_d(_0x1b));
+                    const dataBackup = await resBackup.json();
+                    if (dataBackup.rates && dataBackup.rates.USD) {
+                        updatePrice(dataBackup.rates.USD);
+                        updateStatus("متصل (Frankfurter)", "text-orange-500");
+                        return;
+                    }
+                } catch (err2) {
+                    console.error("فشل الاتصال");
+                    updateStatus("فشل الاتصال", "text-red-600");
+                }
+            }
+        }
+
+        function updatePrice(price) {
+            if(!price || isNaN(price)) return;
+            currentOuncePrice = price;
+            updateDashboard();
+            updateChartData(price);
+        }
+
+        function updateStatus(text, colorClass) {
+            els.status.innerText = text;
+            els.status.className = `font-mono text-sm font-bold ${colorClass}`;
+        }
+
+        function updateDashboard() {
+            let displayPrice = currentOuncePrice;
+            let currencySym = '$';
+
+            if(isSAR) {
+                displayPrice = currentOuncePrice * EXCHANGE_RATE;
+                currencySym = ' ر.س';
+            }
+
+            const gram24 = displayPrice / 31.1035;
+            const gram22 = gram24 * 0.9167; 
+            const gram21 = gram24 * 0.8750; 
+            const gram18 = gram24 * 0.7500; 
+
+            const fmt = (num) => num.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            if (currentOuncePrice > 0) {
+                els.ounce.innerText = fmt(displayPrice);
+                els.p24.innerText = (isSAR ? '' : '$') + fmt(gram24) + (isSAR ? ' ر.س' : '');
+                els.p22.innerText = (isSAR ? '' : '$') + fmt(gram22) + (isSAR ? ' ر.س' : '');
+                els.p21.innerText = (isSAR ? '' : '$') + fmt(gram21) + (isSAR ? ' ر.س' : '');
+                els.p18.innerText = (isSAR ? '' : '$') + fmt(gram18) + (isSAR ? ' ر.س' : '');
+            }
+
+            document.querySelectorAll('.currency-symbol').forEach(el => el.innerText = currencySym);
+            document.querySelectorAll('.calc-currency-sym').forEach(el => el.innerText = currencySym);
+            document.getElementById('calc-currency-display').innerText = isSAR ? 'SAR' : 'USD';
+
+            if(document.getElementById('calculator-modal').classList.contains('active')) calculateTotal();
+        }
+
+        // --- زر واتساب ---
+        function bookWA() {
+            const txt = `مرحباً مجوهرات باعلي، أرغب بحجز ذهب على السعر الحالي: ${els.ounce.innerText}`;
+            window.open(`https://wa.me/966500000000?text=${encodeURIComponent(txt)}`, '_blank');
+        }
+
+        els.toggle.addEventListener('change', (e) => {
+            isSAR = e.target.checked;
+            updateDashboard();
+            goldChart.data.datasets[0].data = []; 
+            goldChart.data.labels = [];
+        });
+
+        // --- Chart ---
+        function initChart() {
+            if(typeof Chart === 'undefined') { setTimeout(initChart, 500); return; }
+            const ctx = document.getElementById('goldChart').getContext('2d');
+            goldChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'السعر',
+                        data: [],
+                        borderColor: '#b38728',
+                        backgroundColor: (ctx) => {
+                            const grad = ctx.chart.ctx.createLinearGradient(0,0,0,400);
+                            grad.addColorStop(0, 'rgba(212, 175, 55, 0.25)');
+                            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                            return grad;
+                        },
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: false },
+                    scales: {
+                        x: { display: false },
+                        y: { 
+                            grid: { color: '#f1f5f9' },
+                            ticks: { callback: (v) => (isSAR ? '' : '$') + v } 
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChartData(price) {
+            if(!goldChart) return;
+            let val = isSAR ? price * EXCHANGE_RATE : price;
+            goldChart.data.labels.push(new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
+            goldChart.data.datasets[0].data.push(val);
+            if(goldChart.data.labels.length > 15) {
+                goldChart.data.labels.shift();
+                goldChart.data.datasets[0].data.shift();
+            }
+            goldChart.update();
+        }
+
+        // --- Calculator ---
+        function openCalculator() { document.getElementById('calculator-modal').classList.add('active'); calculateTotal(); }
+        function closeCalculator() { document.getElementById('calculator-modal').classList.remove('active'); }
+        function resetCalculator() {
+            ['w-24','m-24','w-21','m-21','w-18','m-18'].forEach(id => document.getElementById(id).value = '');
+            calculateTotal();
+        }
+        function calculateTotal() {
+            let price = isSAR ? currentOuncePrice * EXCHANGE_RATE : currentOuncePrice;
+            const g24 = price / 31.1035;
+            const g21 = g24 * 0.875;
+            const g18 = g24 * 0.750;
+
+            const w24 = parseFloat(document.getElementById('w-24').value) || 0;
+            const m24 = parseFloat(document.getElementById('m-24').value) || 0;
+            const w21 = parseFloat(document.getElementById('w-21').value) || 0;
+            const m21 = parseFloat(document.getElementById('m-21').value) || 0;
+            const w18 = parseFloat(document.getElementById('w-18').value) || 0;
+            const m18 = parseFloat(document.getElementById('m-18').value) || 0;
+
+            const total = (w24 * (g24 + m24)) + (w21 * (g21 + m21)) + (w18 * (g18 + m18));
+            document.getElementById('calc-total').innerText = (isSAR ? '' : '$') + total.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + (isSAR ? ' ر.س' : '');
+        }
+
+        // Init
+        fetchLivePrice();
+        setInterval(fetchLivePrice, 5000);
+        document.getElementById('mobile-menu-btn').onclick = () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+        window.addEventListener('load', initChart);
+    </script>
+</body>
+</html>
